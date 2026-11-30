@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABRA — Associação Bracarense dos Amigos dos Animais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0f69a8;
+      --sky: #6ec1e4;
+      --deep: #0c4c79;
+      --green: #61ce70;
+      --pale: #eaf3fb;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Montserrat, Arial, sans-serif; color: #2d3a43; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
+
+    header {
+      height: 108px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 1px 14px rgba(15,105,168,.04);
+    }
+    .nav { display: grid; grid-template-columns: 220px 1fr 170px; align-items: center; width: 100%; }
+    .logo { height: 86px; object-fit: contain; object-position: left center; }
+    .menu { display: flex; align-items: center; justify-content: center; gap: 34px; list-style: none; margin: 0; padding: 0; }
+    .menu a { color: var(--blue); font-size: 14px; font-weight: 700; padding: 42px 0; }
+    .menu a:hover { color: var(--sky); }
+    .nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+    .search { width: 18px; height: 18px; border: 2px solid var(--blue); border-radius: 50%; position: relative; }
+    .search::after { content:""; position:absolute; width:7px; height:2px; background:var(--blue); transform:rotate(45deg); right:-5px; bottom:-3px; }
+    .help-btn, .solid-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 12px 24px; border-radius: 4px;
+      background: var(--blue); color: #fff; font-size: 13px; font-weight: 800;
+      text-transform: uppercase; transition: .2s;
+    }
+    .help-btn:hover, .solid-btn:hover { background: var(--deep); transform: translateY(-1px); }
+    .menu-toggle { display:none; border:0; background:none; color:var(--blue); font-size:28px; }
+
+    .hero {
+      min-height: 570px;
+      background: linear-gradient(135deg, #d8eff9 0%, #edf5fb 70%, #dce9b9 100%);
+      overflow: hidden;
+    }
+    .hero-inner { min-height: 570px; display: grid; grid-template-columns: 52% 48%; align-items: center; }
+    .hero-copy { padding: 30px 0 20px 0; z-index: 2; }
+    .hero-copy h1 { margin: 0 0 8px; color: var(--blue); font-size: 18px; font-weight: 800; }
+    .hero-copy .slogan { color: var(--blue); font-size: clamp(38px, 5vw, 62px); line-height: 1.05; font-weight: 800; margin: 15px 0 18px; }
+    .hero-copy p { max-width: 520px; color: #54595f; font-size: 17px; line-height: 1.55; font-weight: 600; }
+    .hero-buttons { display:flex; gap:12px; margin-top:28px; }
+    .hero-buttons a { min-height:50px; padding-inline:22px; }
+    .outline-btn { border:2px solid var(--blue); color:var(--blue); background:transparent; }
+    .outline-btn:hover { background:var(--blue); color:#fff; }
+    .hero-image { align-self:end; height:570px; display:flex; align-items:flex-end; justify-content:center; }
+    .hero-image img { width:min(660px, 115%); max-width:none; height:530px; object-fit:contain; object-position:bottom; }
+
+    .mountain-transition {
+      height: 95px;
+      background: linear-gradient(160deg, #dce9b9 0 30%, #f7f8fa 31%);
+      clip-path: polygon(0 78%, 16% 54%, 30% 74%, 43% 35%, 58% 68%, 71% 22%, 84% 60%, 100% 28%, 100% 100%, 0 100%);
+    }
+    .what { background:#fff; padding:35px 0 58px; text-align:center; }
+    .section-title { color:var(--blue); font-size:40px; line-height:1.15; font-weight:800; margin:0 0 30px; }
+    .what-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; align-items:start; }
+    .feature { padding:16px 18px 10px; }
+    .feature img { width:72px; height:72px; object-fit:contain; margin:0 auto 16px; }
+    .feature h3 { color:var(--blue); font-size:18px; margin:6px 0 10px; }
+    .feature p { color:#7a7a7a; font-size:14px; line-height:1.55; margin:0; }
+
+    .animals { padding:28px 0 70px; background:#fff; text-align:center; }
+    .animals-lead { max-width:680px; margin:-20px auto 38px; color:#7a7a7a; line-height:1.65; }
+    .animal-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:left; }
+    .animal-card { overflow:hidden; }
+    .animal-card .photo { height:310px; overflow:hidden; background:#eef3f6; border-radius:3px; }
+    .animal-card img { width:100%; height:100%; object-fit:cover; transition:.35s; }
+    .animal-card:hover img { transform:scale(1.03); }
+    .animal-card h3 { color:var(--blue); font-size:18px; margin:12px 0 4px; }
+    .animal-card a { color:var(--blue); }
+    .center-action { display:flex; justify-content:center; margin-top:42px; }
+
+    .pack-banner {
+      min-height:430px;
+      background: linear-gradient(rgba(15,105,168,.18), rgba(15,105,168,.18)), url("assets/paw-hero.jpg") center 38%/cover no-repeat;
+      display:flex; align-items:center; justify-content:center; text-align:center; color:#fff;
+      border-block:14px solid rgba(110,193,228,.55);
+    }
+    .pack-banner h2 { font-size:44px; margin:0 0 12px; text-shadow:0 2px 10px rgba(0,0,0,.25); }
+    .pack-banner p { font-size:17px; margin:0 0 25px; }
+    .pack-banner .solid-btn { background:#fff; color:var(--blue); }
+
+    .testimonials { padding:70px 0 55px; text-align:center; background:#fff; }
+    .testimonial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:34px; }
+    .testimonial { border:1px solid #edf1f4; border-radius:8px; padding:28px; box-shadow:0 8px 30px rgba(15,105,168,.06); }
+    .testimonial .quote { color:var(--sky); font-size:38px; line-height:.5; }
+    .testimonial h3 { color:var(--blue); font-size:17px; margin:16px 0 8px; }
+    .testimonial p { color:#777; font-size:14px; line-height:1.65; }
+    .testimonial small { color:var(--blue); font-weight:700; }
+
+    .partners { padding:38px 0 70px; text-align:center; }
+    .partners-row { display:flex; align-items:center; justify-content:center; gap:42px; flex-wrap:wrap; margin-top:28px; }
+    .partner-mark { width:130px; height:80px; display:grid; place-items:center; color:var(--blue); border:1px solid #edf1f4; border-radius:6px; font-weight:800; text-align:center; padding:8px; }
+
+    .newsletter {
+      background: var(--sky);
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.18) 0 2px, transparent 3px);
+      background-size:30px 30px;
+      padding:50px 0;
+    }
+    .newsletter-inner { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+    .newsletter h2 { color:var(--deep); font-size:30px; margin:0 0 18px; }
+    .newsletter-form { display:flex; max-width:520px; }
+    .newsletter-form input { flex:1; height:48px; border:0; border-radius:4px 0 0 4px; padding:0 16px; font-family:inherit; }
+    .newsletter-form button { height:48px; border:0; border-radius:0 4px 4px 0; background:var(--blue); color:#fff; font-family:inherit; font-weight:800; padding:0 18px; }
+    .newsletter-logo { height:190px; width:100%; object-fit:contain; }
+
+    footer { background:var(--blue); color:#fff; }
+    .footer-inner { min-height:170px; display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; }
+    .footer-logo { width:170px; filter:brightness(0) invert(1); }
+    .footer-social { display:flex; justify-content:center; gap:10px; }
+    .social { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(255,255,255,.65); font-weight:800; }
+    .footer-info { text-align:right; font-size:12px; line-height:1.7; }
+
+    @media (max-width: 900px) {
+      header { height:82px; }
+      .nav { grid-template-columns:130px 1fr 40px; }
+      .logo { height:68px; }
+      .menu, .nav-actions { display:none; }
+      .menu-toggle { display:block; justify-self:end; }
+      .menu.open { display:flex; position:absolute; left:0; right:0; top:82px; flex-direction:column; gap:0; background:#fff; padding:12px 20px 24px; align-items:flex-start; box-shadow:0 12px 20px rgba(0,0,0,.08); }
+      .menu.open a { display:block; padding:12px 0; }
+      .hero-inner { grid-template-columns:55% 45%; min-height:520px; }
+      .hero { min-height:520px; }
+      .hero-image { height:520px; }
+      .hero-image img { height:470px; }
+      .what-grid { grid-template-columns:repeat(2,1fr); }
+      .animal-grid { grid-template-columns:repeat(2,1fr); }
+      .testimonial-grid { grid-template-columns:1fr 1fr; }
+      .testimonial-grid .testimonial:last-child { display:none; }
+    }
+    @media (max-width: 620px) {
+      .container { width:min(100% - 28px,1140px); }
+      .nav { grid-template-columns:110px 1fr 40px; }
+      .hero-inner { display:block; min-height:650px; position:relative; }
+      .hero-copy { padding-top:42px; }
+      .hero-copy h1 { font-size:15px; }
+      .hero-copy .slogan { font-size:39px; }
+      .hero-copy p { font-size:15px; max-width:75%; }
+      .hero-image { position:absolute; right:-80px; bottom:0; height:330px; width:360px; }
+      .hero-image img { height:330px; width:360px; }
+      .hero-buttons { position:relative; z-index:3; }
+      .section-title { font-size:31px; }
+      .what-grid { grid-template-columns:1fr 1fr; gap:8px; }
+      .feature { padding-inline:6px; }
+      .feature h3 { font-size:15px; }
+      .feature p { font-size:12px; }
+      .animal-grid { grid-template-columns:1fr 1fr; gap:12px; }
+      .animal-card .photo { height:220px; }
+      .pack-banner { min-height:360px; }
+      .pack-banner h2 { font-size:34px; }
+      .testimonial-grid { grid-template-columns:1fr; }
+      .testimonial-grid .testimonial:nth-child(n+2) { display:none; }
+      .partners-row { gap:12px; }
+      .partner-mark { width:calc(50% - 6px); }
+      .newsletter-inner { grid-template-columns:1fr; gap:24px; text-align:center; }
+      .newsletter h2 { font-size:24px; }
+      .newsletter-form { margin:auto; }
+      .newsletter-logo { height:120px; }
+      .footer-inner { grid-template-columns:1fr; gap:18px; padding:30px 0; text-align:center; }
+      .footer-logo { margin:auto; }
+      .footer-info { text-align:center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#"><img class="logo" src="assets/logo.jpg" alt="ABRA"></a>
+      <nav>
+        <ul class="menu" id="menu">
+          <li><a href="#">ABRA</a></li>
+          <li><a href="#">Como Ajudar</a></li>
+          <li><a href="#animais">Animais</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contactos</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <span class="search" aria-label="Pesquisar"></span>
+        <a class="help-btn" href="#">Quero ajudar</a>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Associação Bracarense dos Amigos dos Animais</h1>
+          <div class="slogan">Da rua para o coração!</div>
+          <p>A proteger os animais de Braga desde março de 2005, a ABRA é uma associação sem fins lucrativos movida por uma missão clara: resgatar animais abandonados e devolver-lhes a dignidade, o carinho e a segunda oportunidade que merecem.</p>
+          <div class="hero-buttons">
+            <a class="solid-btn" href="#animais">🐾 Ver animais</a>
+            <a class="solid-btn outline-btn" href="#">Fazer donativo</a>
+          </div>
+        </div>
+        <div class="hero-image"><img src="assets/—Pngtree—cats and dogs red dogs_2281529.png" alt="Um cão castanho e um gato sentados lado a lado sobre um fundo neutro, transmitindo alegria e amizade"></div>
+      </div>
+    </section>
+
+    <div class="mountain-transition"></div>
+
+    <section class="what">
+      <div class="container">
+        <h2 class="section-title">O que fazemos</h2>
+        <div class="what-grid">
+          <article class="feature"><img src="assets/cro.svg" alt=""><h3>Centro de Recolha Oficial (CRO)</h3><p>Fazemos os possíveis para garantir o bem-estar dos animais que dão entrada no CRO</p></article>
+          <article class="feature"><img src="assets/adoption.svg" alt=""><h3>Adoção</h3><p>Promovemos a adoção responsável de cães e gatos</p></article>
+          <article class="feature"><img src="assets/fat.svg" alt=""><h3>FAT</h3><p>Trabalhamos em parceria com Famílias de Acolhimento Temporário (FAT)</p></article>
+          <article class="feature"><img src="assets/cat.svg" alt=""><h3>Sensibilização</h3><p>Fazemos campanhas de sensibilização para a causa animal</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="animals" id="animais">
+      <div class="container">
+        <h2 class="section-title">Conheça o seu próximo melhor amigo</h2>
+        <p class="animals-lead">Os cães e gatos que dão entrada no CRO precisam de uma família e nós queremos ajudá-los a encontrá-la. Adote e mude uma vida para melhor!</p>
+        <div class="animal-grid">
+          <article class="animal-card"><a href="#"><div class="photo"><img src="assets/caqui.jpg" alt="Caqui"></div><h3>Caqui</h3></a></article>
+          <article class="animal-card"><a href="#"><div class="photo"><img src="assets/vera.jpg" alt="Vera"></div><h3>Vera</h3></a></article>
+          <article class="animal-card"><a href="#"><div class="photo"><img src="assets/max.jpg" alt="Max"></div><h3>Max</h3></a></article>
+          <article class="animal-card"><a href="#"><div class="photo"><img src="assets/felix.jpg" alt="Félix"></div><h3>Félix</h3></a></article>
+        </div>
+        <div class="center-action"><a class="solid-btn" href="#">🐾 Conhecer mais animais</a></div>
+      </div>
+    </section>
+
+    <section class="pack-banner">
+      <div>
+        <h2>Faça parte da nossa matilha!</h2>
+        <p>Torne-se sócio e ajude-nos a ajudar os animais abandonados de Braga!</p>
+        <a class="solid-btn" href="#">Tornar-me sócio &nbsp;→</a>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">Adoções felizes</h2>
+        <div class="testimonial-grid">
+          <article class="testimonial"><div class="quote">“</div><h3>A melhor gata</h3><p>É a melhor gata! Além da maciez da sua pelagem, exibe uma lealdade inabalável e proporciona excelente companhia.</p><small>Adotante da gatinha Cookie</small></article>
+          <article class="testimonial"><div class="quote">“</div><h3>O nosso catito</h3><p>Fez este mês 1 ano que nos entregaram o Snopy! Está feliz e de ótima saúde e proporciona-nos muitas alegrias.</p><small>Adotante do Snoopy</small></article>
+          <article class="testimonial"><div class="quote">“</div><h3>Quero mais um</h3><p>É o melhor gato do mundo! Gosta de dar banho à sua mana. Ter gatos pretos é um vício.</p><small>Adotante do Lioni</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners">
+      <div class="container">
+        <h2 class="section-title">Os nossos parceiros</h2>
+        <div class="partners-row">
+          <div class="partner-mark">NORTDOG</div><div class="partner-mark">Maluco</div><div class="partner-mark">LimpoDog</div><div class="partner-mark">Vets on the Road</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>Subscreva a nossa newsletter!</h2>
+          <form class="newsletter-form"><input type="email" placeholder="Email" aria-label="Email"><button type="submit">Quero subscrever!</button></form>
+        </div>
+        <img class="newsletter-logo" src="assets/paw-hero.jpg" alt="">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <img class="footer-logo" src="assets/logo.jpg" alt="ABRA">
+      <div class="footer-social"><a class="social" href="#">f</a><a class="social" href="#">◎</a></div>
+      <div class="footer-info">
+        <strong>© ABRA 2024</strong><br>
+        MBWay: +351 910 439 308<br>
+        IBAN: PT50 0033 0000 4529 1630 6200 5<br>
+        geral@abra.org.pt
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('#menu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
